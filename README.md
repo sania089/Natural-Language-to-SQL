@@ -3,6 +3,14 @@
 Ask questions about a sample database in plain English. An LLM generates **read-only SQL**, a **validator** checks it against strict guardrails, and only then is it executed. Results are shown in a clean, accessible UI together with the SQL that produced them.
 
 > **v1.0.0** — see [RELEASE_NOTES.md](RELEASE_NOTES.md). Showcases: **guardrails · SQL safety · schema-aware prompting**
+>
+> **Live demo:** https://nl-to-sql-ifxt.onrender.com/ (free tier: the first request may take ~30 s to wake the server)
+
+## Demo
+
+[![Captioned 90-second walkthrough: asking questions, generated SQL, results, blocked queries, history, schema browser and themes](docs/demo/demo.gif)](docs/demo/demo.mp4)
+
+*A 90-second captioned tour: plain-English questions → validated SQL → results, the automatic `LIMIT` guardrail, destructive and prompt-injection requests being blocked, history, the schema browser and dark mode. [Watch the full-quality MP4](docs/demo/demo.mp4).*
 
 ## Screenshots
 
