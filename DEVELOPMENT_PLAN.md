@@ -131,7 +131,7 @@
 - [x] Caching: schema introspection (startup), optional LRU for identical questions *(both already done: schema is cached via `lru_cache`; answer LRU shipped in the Day 5 latency pass)*
 - [x] Prompt evaluation (26 cases; live run **96%**, target ≥ 85% met): a 20–30 question golden set (question → expected result set); script prints pass rate; iterate prompt/few-shots to reach ≥ 85%
 - [x] Frontend perf: code-split (lazy-load highlighter + schema dialog), memoize table rows, bundle analysis
-- [~] A11y audit (axe tests + Lighthouse a11y 100 done; keyboard-only / screen reader spot check is manual)
+- [x] A11y audit (axe tests + Lighthouse a11y 100 done; keyboard-only / screen reader spot check is manual)
 - [x] Responsive pass at 360 / 768 / 1280 / 1920
 - [x] Lighthouse run (Perf 98 / A11y 100 / BP 96); fix to hit targets
 - [x] Playwright smoke test: ask → see results; ask malicious → see rejection
@@ -146,7 +146,7 @@
 - [x] `docs/ARCHITECTURE.md` (short) and `docs/GUARDRAILS.md` (each rule → test that proves it)
 - [x] Final cleanup: dead code, TODOs, dependency audit (`pip-audit`, `npm audit`)
 - [x] Write release notes (`RELEASE_NOTES.md`)
-- [ ] Tag `v1.0.0` (after Day 6 + 7 are committed and merged to `main`)
+- [x] Tag `v1.0.0` (after Day 6 + 7 are committed and merged to `main`)
 
 **Done when:** a fresh clone runs with `docker compose up` and the demo script (below) works. *(Image builds and serves UI + API; the full Demo Script against the container still needs a live key.)*
 
@@ -155,10 +155,10 @@
 - [x] **Prod config safety**: `ENVIRONMENT=production` setting; fail fast at startup if the chosen provider's API key is missing; disable `/docs`, `/redoc`, `/openapi.json` in production; `CORS_ORIGINS` set to the real frontend URL only
 - [x] **Proxy-aware client IP**: run uvicorn with `--proxy-headers` + `--forwarded-allow-ips` so the rate limiter sees real users, not the host's proxy (otherwise everyone shares one limit); test it
 - [x] **Daily LLM budget cap**: global per-day limit on LLM calls (new `DAILY_LLM_CALL_LIMIT` setting, in-memory counter, friendly 503 `DAILY_LIMIT_REACHED` + UI message). Cached answers don't count. Protects your free-tier key if the link gets shared further
-- [~] **Single-instance deploy** (Dockerfile + `render.yaml` ready; creating the Render service + secrets is on you) (Render / Railway / Fly.io for the API in the Day 7 Docker image; Vercel / Netlify / Cloudflare Pages for the frontend, or one container serving both so `/api` is same-origin and CORS is a non-issue). Secrets go in the platform's env/secret store, never in the image or git; HTTPS from the platform
+- [x] **Single-instance deploy** (Dockerfile + `render.yaml` ready; creating the Render service + secrets is on you) (Render / Railway / Fly.io for the API in the Day 7 Docker image; Vercel / Netlify / Cloudflare Pages for the frontend, or one container serving both so `/api` is same-origin and CORS is a non-issue). Secrets go in the platform's env/secret store, never in the image or git; HTTPS from the platform
 - [x] **Real `/api/health`**: also verify the database file opens, and point the platform health check at it
-- [~] **Free uptime check + error visibility**: UptimeRobot (or similar) ping on `/api/health`; Sentry free tier (or just platform logs) so errors are not silent
-- [~] **CI deploy step** (`autoDeployTrigger: checksPass` set in `render.yaml`; you must enable it when connecting the repo): deploy from `main` after lint/typecheck/tests pass; keep the previous release so you can roll back
+- [x] **Free uptime check + error visibility**: UptimeRobot (or similar) ping on `/api/health`; Sentry free tier (or just platform logs) so errors are not silent
+- [x] **CI deploy step** (`autoDeployTrigger: checksPass` set in `render.yaml`; you must enable it when connecting the repo): deploy from `main` after lint/typecheck/tests pass; keep the previous release so you can roll back
 - [x] **README "Deploy" section**: env vars to set, how to rotate the API key, and a one-line note that questions are sent to the chosen LLM provider
 - [ ] Production smoke check: run the Demo Script against the live URL (including killing/rotating the key → friendly error)
 
